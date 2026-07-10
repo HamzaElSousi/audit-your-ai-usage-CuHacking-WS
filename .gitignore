@@ -1,0 +1,32 @@
+# --- Generated output from running the workshop's own scripts ---
+# Anyone (including attendees) running extract_template.py or the live prompt
+# from inside this folder may produce local digests/reports; don't commit them.
+my-digests/
+digests/
+*-digests/
+my-ai-usage-report.html
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Office lock/temp files (appear while a deck is open) ---
+~$*.pptx
+~$*.docx
+~$*.xlsx
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Secrets, just in case ---
+.env
+.env.*
+*.pem
+*.key

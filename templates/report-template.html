@@ -1,0 +1,212 @@
+<!--
+  REPORT TEMPLATE, fill this in with YOUR OWN scored findings from Module 3/4.
+  Never paste someone else's transcript content into this file.
+
+  Design notes (worth keeping if you customize further):
+  - Every color/spacing/type choice is a CSS custom property under :root, redefined
+    once for dark mode, components reference the variables, never a hardcoded
+    color, so both themes stay in sync from one edit.
+  - Every "finding card" has a quote/count next to its claim, keep that structure;
+    it's what makes the report trustworthy on a second read.
+  - This file has zero external dependencies (no CDN, no fonts fetched over the
+    network) so it opens correctly offline, in any browser, forever.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Usage Report</title>
+<style>
+  :root {
+    --ground: #F3F6F6; --surface: #FFFFFF; --ink: #1A2528; --ink-soft: #4A5B5E;
+    --line: #D5DEDE; --accent: #0E6668; --accent-soft: #E1EEED;
+    --good: #2E7D4F; --good-soft: #E4F0E8; --bad: #A03E3E; --bad-soft: #F4E6E4;
+    --warn: #9A6B24; --mono-bg: #EDF2F1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0F1517; --surface: #172023; --ink: #DCE5E3; --ink-soft: #93A5A3;
+      --line: #2B3A3D; --accent: #53B8B0; --accent-soft: #17332F;
+      --good: #6FBE8C; --good-soft: #1C2E22; --bad: #D08A82; --bad-soft: #33201D;
+      --warn: #C9A05C; --mono-bg: #131C1E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0F1517; --surface: #172023; --ink: #DCE5E3; --ink-soft: #93A5A3;
+    --line: #2B3A3D; --accent: #53B8B0; --accent-soft: #17332F;
+    --good: #6FBE8C; --good-soft: #1C2E22; --bad: #D08A82; --bad-soft: #33201D;
+    --warn: #C9A05C; --mono-bg: #131C1E;
+  }
+  :root[data-theme="light"] {
+    --ground: #F3F6F6; --surface: #FFFFFF; --ink: #1A2528; --ink-soft: #4A5B5E;
+    --line: #D5DEDE; --accent: #0E6668; --accent-soft: #E1EEED;
+    --good: #2E7D4F; --good-soft: #E4F0E8; --bad: #A03E3E; --bad-soft: #F4E6E4;
+    --warn: #9A6B24; --mono-bg: #EDF2F1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--ground); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6; margin: 0; font-size: 16px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1, h2, h3 { font-family: Georgia, "Iowan Old Style", Palatino, serif; line-height: 1.2; }
+  h1 { font-size: 2.2rem; margin: 8px 0 12px; font-weight: 600; }
+  h2 { font-size: 1.5rem; margin: 0 0 6px; font-weight: 600; }
+  h3 { font-size: 1.1rem; margin: 0 0 4px; font-weight: 600; }
+  .eyebrow {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.72rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  }
+  .lede { font-size: 1.05rem; color: var(--ink-soft); max-width: 62ch; }
+  section { margin-top: 56px; }
+  .sec-head { border-bottom: 2px solid var(--accent); padding-bottom: 12px; margin-bottom: 22px; }
+  .sec-head p { margin: 4px 0 0; color: var(--ink-soft); max-width: 68ch; }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 24px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 1.4rem; font-variant-numeric: tabular-nums; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); font-weight: 600; }
+  .stat span { font-size: 0.78rem; color: var(--ink-soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .tile .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tile h3 { font-family: inherit; font-size: 0.9rem; font-weight: 600; }
+  .score { font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1rem; }
+  .meter { height: 6px; background: var(--mono-bg); border-radius: 3px; overflow: hidden; }
+  .meter i { display: block; height: 100%; border-radius: 3px; }
+  .tile p { margin: 0; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.45; }
+  .s-good .score { color: var(--good); } .s-good .meter i { background: var(--good); }
+  .s-mid .score { color: var(--warn); } .s-mid .meter i { background: var(--warn); }
+  .s-bad .score { color: var(--bad); } .s-bad .meter i { background: var(--bad); }
+  .finding { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 6px; padding: 18px 22px; margin-bottom: 14px; }
+  .finding.cost { border-left-color: var(--bad); }
+  .finding p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.95rem; max-width: 70ch; }
+  .badge { display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.1em; padding: 2px 8px; border-radius: 3px; background: var(--good-soft); color: var(--good); margin-bottom: 8px; font-weight: 600; }
+  .cost .badge { background: var(--bad-soft); color: var(--bad); }
+  blockquote { margin: 12px 0 0; padding: 10px 14px; background: var(--mono-bg); border-radius: 4px; border: 1px solid var(--line); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.5; overflow-x: auto; }
+  blockquote .ts { color: var(--accent); display: block; font-size: 0.7rem; margin-bottom: 2px; }
+  .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; font-family: ui-monospace, Menlo, Consolas, monospace; text-align: right; }
+  th.num { text-align: right; }
+  tr:last-child td { border-bottom: none; }
+  ol.recs { list-style: none; counter-reset: rec; padding: 0; margin: 0; }
+  ol.recs > li { counter-increment: rec; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px 16px 58px; margin-bottom: 12px; position: relative; }
+  ol.recs > li::before { content: counter(rec); position: absolute; left: 16px; top: 16px; font-family: Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--accent); }
+  ol.recs p { margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; background: var(--mono-bg); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">My AI Usage Retrospective · [N] sessions · [date range]</span>
+    <h1>[Your name/team]'s AI Usage Report</h1>
+    <p class="lede">[One or two sentences: what history you analyzed and the headline takeaway.]</p>
+    <div class="stats-row">
+      <!-- Replace with your own global-stats.json numbers -->
+      <div class="stat"><b>[N]</b><span>sessions analyzed</span></div>
+      <div class="stat"><b>[N]</b><span>messages typed</span></div>
+      <div class="stat"><b>[N]</b><span>tool calls</span></div>
+      <div class="stat"><b>[N]</b><span>plan-mode entries</span></div>
+      <div class="stat"><b>[N]</b><span>skill invocations</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Scorecard</span>
+      <h2>[N] habits, scored</h2>
+      <p>Pick your dimensions from templates/scorecard-rubric.md, only score what your findings support.</p>
+    </div>
+    <div class="grid">
+      <!-- One .tile per scored dimension. Class s-good / s-mid / s-bad sets the color;
+           set the meter width (%) to match the score out of 10. Duplicate this block
+           per dimension, delete unused ones. -->
+      <div class="tile s-good">
+        <div class="row"><h3>[Dimension name]</h3><span class="score">[X]/10</span></div>
+        <div class="meter"><i style="width:[X0]%"></i></div>
+        <p>[One sentence: why this score, the "because" clause.]</p>
+      </div>
+      <div class="tile s-mid">
+        <div class="row"><h3>[Dimension name]</h3><span class="score">[X]/10</span></div>
+        <div class="meter"><i style="width:[X0]%"></i></div>
+        <p>[One sentence: why this score.]</p>
+      </div>
+      <div class="tile s-bad">
+        <div class="row"><h3>[Dimension name]</h3><span class="score">[X]/10</span></div>
+        <div class="meter"><i style="width:[X0]%"></i></div>
+        <p>[One sentence: why this score.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Doing right</span>
+      <h2>Keep doing these</h2>
+    </div>
+    <!-- One .finding per strength. Duplicate/delete as needed. -->
+    <div class="finding">
+      <span class="badge">STRENGTH</span>
+      <h3>[Pattern name]</h3>
+      <p>[What the pattern is and why it matters.]</p>
+      <blockquote><span class="ts">[date] · [project/context]</span>[your own quote here]</blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Costing you</span>
+      <h2>Fix these, in order of pain</h2>
+    </div>
+    <!-- One .finding.cost per cost/weakness. Duplicate/delete as needed. -->
+    <div class="finding cost">
+      <span class="badge">COST</span>
+      <h3>[Pattern name]</h3>
+      <p>[What the pattern is, and what it's costing, time, rework, money.]</p>
+      <blockquote><span class="ts">[date] · [project/context]</span>[your own quote here]</blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">The numbers</span>
+      <h2>Session ledger</h2>
+      <p>Optional, include if the raw per-session table adds useful context.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Started</th><th>Project</th><th class="num">Msgs</th><th class="num">Tool calls</th><th class="num">Plan</th><th class="num">Errors</th></tr></thead>
+        <tbody>
+          <tr><td>[date]</td><td>[project]</td><td class="num">[N]</td><td class="num">[N]</td><td class="num">[N]</td><td class="num">[N]</td></tr>
+          <!-- one row per session -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Recommendations</span>
+      <h2>What to change, in priority order</h2>
+    </div>
+    <ol class="recs">
+      <!-- One <li> per recommendation, ordered by impact. Duplicate/delete as needed. -->
+      <li>
+        <h3>[Recommendation title]</h3>
+        <p>[What to do, and which finding above it addresses.]</p>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    Generated [date] from [N] session transcripts ([date range]) · Built with the
+    "Audit Your Own AI Usage" workshop method.
+  </footer>
+</div>
+</body>
+</html>
