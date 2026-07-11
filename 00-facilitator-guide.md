@@ -6,9 +6,11 @@ where everyone runs a single prompt and gets a finished report. There is no
 interleaved hands-on during the presentation, keep the room listening and
 watching the slides until the finale.
 
-Both assume `00-kickoff-prompt.md` was sent as pre-work and attendees arrive
-with a checklist already in hand. If someone shows up without having run it,
-hand them `sample-data/` and move on, don't debug live.
+There is exactly **one prompt** in this workshop: `00-generate-my-report-prompt.md`.
+Both agendas assume it was sent as pre-work and attendees ran it once already,
+so any environment problems surfaced before the session, not during it. If
+someone shows up without having run it, hand them `sample-data/` and move on,
+don't debug live.
 
 Slides: `slides/workshop-slides.pptx` (import into Google Slides via File then
 Import slides, or open directly in PowerPoint/Keynote). Slide numbers below
@@ -49,9 +51,10 @@ out loud so nobody feels shortchanged.
 This is the only hands-on portion, one prompt, one deliverable, then some
 people share. Walk through it exactly like this:
 
-1. Tell everyone to open `00-generate-my-report-prompt.md`, copy the prompt
-   block, and paste it into their AI coding tool. Running it from inside the
-   `workshop/` directory matters, the relative paths depend on it.
+1. Tell everyone to open `00-generate-my-report-prompt.md` again, the same
+   file from pre-work, copy the prompt block, and paste it into their AI
+   coding tool. Running it from inside the `workshop/` directory matters, the
+   relative paths depend on it.
 2. They answer the 2 to 3 quick questions it asks (real data or sample data,
    anything to skip, whether the final report should show quotes). After that
    it runs on its own.
@@ -83,8 +86,8 @@ people share. Walk through it exactly like this:
    a sign their session re-ran without enough history, point them to
    `sample-data/` or a second real project.
 3. **Don't let one setup problem eat the room's time.** If someone's
-   environment broke despite the pre-flight check, hand them `sample-data/`
-   and keep moving, help them one on one after, not during.
+   environment broke despite running the prompt as pre-work, hand them
+   `sample-data/` and keep moving, help them one on one after, not during.
 4. **Privacy first, always.** Nobody screen-shares raw transcript content.
    Scores and high-level findings are shareable, raw quotes are the
    individual's choice, never assumed or requested.

@@ -26,7 +26,7 @@ Type: title
 Eyebrow: A WORKSHOP
 - Turn your own session history into a scored report, and a system that keeps working after today.
 Notes:
-Welcome. State the format up front: a presentation first, then one hands-on finale at the end where everyone gets a real report. If anyone hasn't run the kickoff pre-flight prompt, point them to the sample dataset now so they're not blocked later.
+Welcome. State the format up front: a presentation first, then one hands-on finale at the end where everyone gets a real report. There is only one prompt in this whole workshop. If anyone hasn't run it yet as pre-work, point them to the sample dataset now so they're not blocked later.
 
 ## Slide 2: You Already Have the Data
 Type: statement
@@ -48,11 +48,11 @@ Preview the shape: extract, fan-out analyze, synthesize and score, report and to
 ## Slide 4: Ready to Go?
 Type: checklist
 Eyebrow: PRE-FLIGHT
-- Kickoff prompt run: tooling and history checked ahead of time
+- The one prompt, already run once: tooling and history checked ahead of time
 - Real data or sample data: both are first-class paths today
 - One prompt at the end gets you a finished report: nothing to build by hand
 Notes:
-Quick show of hands: real data vs sample data. Confirm nobody is stuck, that's the whole point of sending the kickoff prompt as pre-work. If someone is stuck, hand them sample-data/ and move on, don't debug live.
+Quick show of hands: real data vs sample data. Confirm nobody is stuck, that's the whole point of sending the prompt as pre-work. If someone is stuck, hand them sample-data/ and move on, don't debug live.
 
 ## Slide 5: Extraction
 Type: section

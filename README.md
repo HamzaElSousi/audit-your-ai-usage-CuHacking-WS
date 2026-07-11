@@ -13,18 +13,23 @@ their content into anything you hand out here.)
 
 ## The delivery model
 
-1. **Pre-work:** attendees run `00-kickoff-prompt.md` before arriving, a pre-flight
-   check that confirms their environment works so the live session never stalls.
+There is exactly **one prompt** in this workshop, `00-generate-my-report-prompt.md`,
+used twice:
+
+1. **Pre-work:** attendees paste it once before arriving. It checks their
+   environment, asks a couple of quick questions, and runs all the way
+   through, so any problems surface with time to fix them, not during the
+   session.
 2. **Presentation** (most of the time): walk the slides, no hands-on yet.
-3. **The hands-on finale** (last part of the session): everyone pastes
-   `00-generate-my-report-prompt.md` once, answers 2 or 3 quick questions, waits
-   a few minutes, and gets `my-ai-usage-report.html`. A few people share their
+3. **The hands-on finale** (last part of the session): everyone pastes the
+   same prompt again (or just reviews the report they already made), waits a
+   few minutes, and has `my-ai-usage-report.html`. A few people share their
    top finding. Done.
 
 ## Start here, depending on who you are
 
-- **Attending a live session?** You'll be sent `00-kickoff-prompt.md` as pre-work,
-  run it before you arrive.
+- **Attending a live session?** You'll be sent `00-generate-my-report-prompt.md`
+  as pre-work, run it before you arrive.
 - **Facilitating a live session?** Read `00-facilitator-guide.md`, it has the
   30-min and 60-min agendas, timing, and pitfalls to avoid. Slides:
   `slides/workshop-slides.pptx`.
@@ -35,8 +40,7 @@ their content into anything you hand out here.)
 
 | File or folder | What it is |
 |---|---|
-| `00-kickoff-prompt.md` | Pre-flight prompt, send before any live session |
-| `00-generate-my-report-prompt.md` | The single hands-on prompt: run once, get a finished report |
+| `00-generate-my-report-prompt.md` | The one prompt, run once as pre-work and again live: checks your setup and builds a finished report |
 | `00-facilitator-guide.md` | Live delivery: 30-min and 60-min agendas |
 | `01-why-audit-your-ai-usage.md` | The pitch: what you learn, framed as pattern-mining |
 | `02-extraction.md` | Background: how Module 1 (extraction) works under the hood |
